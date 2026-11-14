@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import JobCard from "@/components/JobCard";
+import SimilarJobsSection from "@/components/SimilarJobs";
 import {
   getJobBySlug,
-  getSimilarJobs,
   getAllJobs,
   formatSalary,
   formatDate,
@@ -18,7 +17,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const resolvedParams = await params;
-  const job = getJobBySlug(resolvedParams.slug);
+  const job = getJobBySlug(resolvedParams?.slug);
   if (!job) {
     return {
       title: "Job Not Found | CareerHub",
@@ -32,13 +31,12 @@ export async function generateMetadata({ params }) {
 
 export default async function JobDetailsPage({ params }) {
   const resolvedParams = await params;
-  const job = getJobBySlug(resolvedParams.slug);
+  const job = getJobBySlug(resolvedParams?.slug);
 
   if (!job) {
     notFound();
   }
 
-  const similarJobs = getSimilarJobs(job, 6);
   const salaryString = formatSalary(
     job.salaryMin,
     job.salaryMax,
@@ -438,29 +436,7 @@ export default async function JobDetailsPage({ params }) {
       </div>
 
       {/* Similar Jobs Section */}
-      {similarJobs.length > 0 && (
-        <section className="mt-10">
-          <div className="my-6 flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-xl font-bold text-slate-900">
-              Similar Jobs in {job.category}
-            </h2>
-            <Link
-              className="text-sm font-semibold text-emerald-600 hover:text-emerald-700"
-              href={`/?category=${encodeURIComponent(job.category)}#jobs`}
-            >
-              See all {job.category} jobs →
-            </Link>
-          </div>
-          <div
-            className="grid gap-5 md:grid-cols-2 xl:grid-cols-3"
-            id="related-grid"
-          >
-            {similarJobs.map((simJob) => (
-              <JobCard key={simJob.id} job={simJob} />
-            ))}
-          </div>
-        </section>
-      )}
+      <SimilarJobsSection currentJob={job} />
     </main>
   );
 }
