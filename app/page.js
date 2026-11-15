@@ -7,6 +7,8 @@ import EmptyState from "@/components/EmptyState";
 import Pagination from "@/components/Pagination";
 import { filterAndSortJobs } from "@/lib/jobs";
 
+export const dynamic = "force-dynamic";
+
 const ITEMS_PER_PAGE = 12;
 
 export default async function HomePage({ searchParams }) {
