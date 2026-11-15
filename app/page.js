@@ -20,6 +20,7 @@ export default async function HomePage({ searchParams }) {
 
   const categories = parseMultiParam(resolvedParams?.category);
   const jobTypes = parseMultiParam(resolvedParams?.jobType);
+  const workModes = parseMultiParam(resolvedParams?.workMode);
   const experiences = parseMultiParam(resolvedParams?.experience);
   const sort = resolvedParams?.sort || "newest";
   const search = resolvedParams?.search || "";
@@ -29,6 +30,7 @@ export default async function HomePage({ searchParams }) {
   const allFilteredJobs = filterAndSortJobs({
     categories,
     jobTypes,
+    workModes,
     experiences,
     sort,
     search,
