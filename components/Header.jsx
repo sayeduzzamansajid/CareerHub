@@ -1,9 +1,6 @@
 import Link from "next/link";
-import jobsData from "@/data/jobs.json";
 
 export default function Header() {
-  const totalCount = jobsData.length;
-
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur">
       <div className="mx-auto flex min-h-20 max-w-[1320px] items-center justify-between gap-5 px-5 lg:px-10">
@@ -36,9 +33,6 @@ export default function Header() {
           </Link>
         </nav>
         <div className="flex items-center gap-3">
-          <span className="hidden rounded-full border border-emerald-100 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-700 lg:inline-flex">
-            {totalCount} curated roles
-          </span>
           <Link
             className="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white no-underline shadow-xs transition hover:bg-emerald-700"
             href="/#jobs"
