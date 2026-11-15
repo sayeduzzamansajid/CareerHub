@@ -48,9 +48,9 @@ export default async function HomePage({ searchParams }) {
 
   return (
     <main className="min-h-screen bg-slate-50 px-4 py-8 md:px-7">
-      <div className="mx-auto grid max-w-[1320px] gap-6 lg:grid-cols-[275px_minmax(0,1fr)]">
+      <div className="mx-auto grid max-w-330 gap-6 lg:grid-cols-[275px_minmax(0,1fr)]">
         {/* Left Sidebar: Filters */}
-        <Suspense fallback={<aside className="w-[275px] bg-white rounded-2xl h-96" />}>
+        <Suspense fallback={<aside className="w-68.75 bg-white rounded-2xl h-96" />}>
           <Filters />
         </Suspense>
 
